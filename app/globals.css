@@ -1,26 +1,839 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Crisp White Canvas + Realistic Archival Paper & Deep Navy Accents */
+  --paper-desk: #FFFFFF;
+  --paper-sheet: #FFFFFF;
+  --paper-elevated: #F7FAFD;
+  --paper-board: #F4F7FB;
+  --paper-board-border: rgba(53, 58, 76, 0.16);
+  --icy-blue: #AED5F5;
+  --azure-blue: #367ADF;
+  --fresh-sky: #4FACE5;
+  --french-blue: #394988;
+  --charcoal-blue: #353A4C;
+  --ink-deep: #141824;
+  --line-ruled: rgba(57, 73, 136, 0.12);
+  --line-margin: rgba(57, 73, 136, 0.25);
+  --spring-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-page: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-desk: var(--paper-desk);
+  --color-sheet: var(--paper-sheet);
+  --color-board: var(--paper-board);
+  --color-icy: var(--icy-blue);
+  --color-azure: var(--azure-blue);
+  --color-sky: var(--fresh-sky);
+  --color-french: var(--french-blue);
+  --color-charcoal: var(--charcoal-blue);
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base editorial typography & accessible pointer/focus affordances (R-32, R-39) */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper-desk);
+  color: var(--charcoal-blue);
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper-desk);
+  color: var(--charcoal-blue);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+/* Defer offscreen section rendering for faster initial paint */
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Interactive cursor affordance (R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* High-contrast visible focus ring (R-32) */
+:focus-visible {
+  outline: 3px solid var(--azure-blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Realistic archival paper shadows on white background */
+.paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(35, 44, 74, 0.06),
+    0 10px 26px rgba(35, 44, 74, 0.08);
+}
+
+.paper-shadow-lg {
+  box-shadow:
+    0 2px 4px rgba(35, 44, 74, 0.07),
+    0 20px 44px rgba(35, 44, 74, 0.13);
+}
+
+.sticky-shadow {
+  box-shadow:
+    0 1px 2px rgba(35, 44, 74, 0.08),
+    0 6px 16px rgba(35, 44, 74, 0.12);
+}
+
+/* Realistic warm-white lined archival notebook sheet inside dark navy hardcover */
+.lined-paper {
+  background-color: #FCFDFE;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--line-ruled) 31px,
+    var(--line-ruled) 32px
+  );
+  background-position: 0 12px;
+}
+
+/* Blue-tinted archival clipboard texture */
+.clipboard-board {
+  background-color: var(--paper-board);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(57, 73, 136, 0.03) 0px,
+      rgba(57, 73, 136, 0.03) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    radial-gradient(rgba(54, 122, 223, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+/* Expressive scrapbook collage nametag studio grid + vertical panel texture (purpose: analog collage card texture, R-07) */
+.nametag-grid-bg {
+  background-color: #EDF5FC;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(57, 73, 136, 0.06) 0px,
+      rgba(57, 73, 136, 0.06) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    linear-gradient(to right, rgba(174, 213, 245, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(174, 213, 245, 0.55) 1px, transparent 1px);
+  background-size: 48px 100%, 16px 16px, 16px 16px;
+}
+
+/* Postage-stamp / scalloped serrated edge frame for collage portrait */
+.scalloped-frame {
+  position: relative;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 3px;
+  filter: drop-shadow(3px 5px 0 rgba(57, 73, 136, 0.22));
+  background-image:
+    radial-gradient(circle at 0 6px, transparent 4px, #ffffff 4.5px),
+    radial-gradient(circle at 100% 6px, transparent 4px, #ffffff 4.5px),
+    radial-gradient(circle at 6px 0, transparent 4px, #ffffff 4.5px),
+    radial-gradient(circle at 6px 100%, transparent 4px, #ffffff 4.5px);
+}
+
+/* Torn bottom paper edge */
+.torn-edge-bottom {
+  position: relative;
+}
+
+.torn-edge-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background-image:
+    linear-gradient(135deg, var(--paper-sheet) 50%, transparent 50%),
+    linear-gradient(225deg, var(--paper-sheet) 50%, transparent 50%);
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 0 rgba(57, 73, 136, 0.14));
+  pointer-events: none;
+}
+
+/* Torn top paper edge for the minimal scrapbook footer */
+.torn-edge-top {
+  position: relative;
+}
+
+.torn-edge-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -11px;
+  height: 11px;
+  background-image:
+    linear-gradient(315deg, var(--paper-sheet) 50%, transparent 50%),
+    linear-gradient(45deg, var(--paper-sheet) 50%, transparent 50%);
+  background-size: 20px 11px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 -2px 0 rgba(57, 73, 136, 0.18));
+  pointer-events: none;
+}
+
+/* Handwritten utility: reserved strictly for short sticker labels, week numbers, and margin dates */
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Editorial Serif utility: reserved for press headlines, weekly titles, pull quotes, and drop caps */
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* ==========================================================================
+   Tactile Physical Micro-Interactions (MOTION 3, R-19)
+   ========================================================================== */
+
+/* 1. Gentle lanyard pendulum sway (naturally pauses on hover/focus/flip) */
+@keyframes lanyard-pendulum {
+  0% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+  100% {
+    transform: rotate(-1.35deg);
+  }
+}
+
+.lanyard-sway {
+  transform-origin: top center;
+  animation: lanyard-pendulum 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lanyard-sway:hover,
+.lanyard-sway:focus-within,
+.lanyard-sway[data-flipped="true"] {
+  animation-play-state: paused;
+}
+
+/* 2. Tactile spring wiggle & paper lift on hover for weekly cards, sticky notes, and buttons */
+@keyframes paper-wiggle {
+  0% {
+    transform: translateY(0) rotate(var(--card-tilt, 0deg));
+  }
+  30% {
+    transform: translateY(-5px) rotate(calc(var(--card-tilt, 0deg) + 1.45deg));
+  }
+  65% {
+    transform: translateY(-6px) rotate(calc(var(--card-tilt, 0deg) - 0.9deg));
+  }
+  100% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+}
+
+.tactile-card {
+  transform: rotate(var(--card-tilt, 0deg));
+  transition:
+    transform 340ms var(--spring-tactile),
+    box-shadow 260ms var(--spring-page);
+}
+
+.tactile-card:hover {
+  animation: paper-wiggle 440ms var(--spring-tactile) forwards;
+  box-shadow:
+    0 2px 0 rgba(53, 58, 76, 0.1),
+    8px 13px 0 rgba(57, 73, 136, 0.2);
+  z-index: 10;
+}
+
+.tactile-card:focus-visible {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow:
+    0 2px 0 rgba(53, 58, 76, 0.1),
+    7px 11px 0 rgba(57, 73, 136, 0.2);
+  z-index: 10;
+}
+
+.tactile-card:active {
+  animation: none;
+  transform: translateY(-1px) rotate(0deg) scale(0.99);
+  box-shadow:
+    0 1px 0 rgba(53, 58, 76, 0.1),
+    2px 3px 0 rgba(57, 73, 136, 0.16);
+}
+
+/* Tactile sticky note hover lift */
+.tactile-sticky {
+  transform: rotate(var(--card-tilt, 0deg));
+  transition:
+    transform 320ms var(--spring-tactile),
+    box-shadow 240ms var(--spring-page);
+}
+
+.tactile-sticky:hover {
+  transform: translateY(-3px) rotate(calc(var(--card-tilt, 0deg) * -0.5));
+  box-shadow:
+    0 2px 0 rgba(53, 58, 76, 0.12),
+    6px 10px 0 rgba(57, 73, 136, 0.18);
+}
+
+/* Tactile button spring nudge */
+.tactile-btn {
+  transition:
+    transform 260ms var(--spring-tactile),
+    box-shadow 220ms var(--spring-page),
+    background-color 180ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-0.6deg);
+  box-shadow:
+    0 1px 0 rgba(53, 58, 76, 0.1),
+    4px 6px 0 rgba(57, 73, 136, 0.2);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1px) rotate(0deg);
+  box-shadow:
+    0 1px 0 rgba(53, 58, 76, 0.1),
+    1px 2px 0 rgba(57, 73, 136, 0.16);
+}
+
+/* 3. 3D Flippable ID Card */
+.card-3d-scene {
+  perspective: 1400px;
+}
+
+.card-3d-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 680ms var(--spring-page);
+}
+
+.card-3d-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.card-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 4. Interactive 3D Page-Flip Binder Book */
+.book-scene {
+  perspective: 1900px;
+}
+
+.book-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(35, 44, 74, 0.14) 0%,
+    rgba(35, 44, 74, 0.04) 20px,
+    transparent 46px
+  );
+}
+
+.book-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(35, 44, 74, 0.14) 0%,
+    rgba(35, 44, 74, 0.04) 20px,
+    transparent 46px
+  );
+}
+
+@keyframes flip-leaf-forward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -2px 0 8px rgba(53, 58, 76, 0.14);
+  }
+  45% {
+    box-shadow: -18px 8px 26px rgba(53, 58, 76, 0.22);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 4px 0 10px rgba(53, 58, 76, 0.12);
+  }
+}
+
+@keyframes flip-leaf-backward {
+  0% {
+    transform: rotateY(-180deg);
+    box-shadow: 4px 0 10px rgba(53, 58, 76, 0.12);
+  }
+  55% {
+    box-shadow: -18px 8px 26px rgba(53, 58, 76, 0.22);
+  }
+  100% {
+    transform: rotateY(0deg);
+    box-shadow: -2px 0 8px rgba(53, 58, 76, 0.14);
+  }
+}
+
+.book-flip-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.book-flip-leaf-forward {
+  animation: flip-leaf-forward 560ms var(--spring-page) forwards;
+}
+
+.book-flip-leaf-backward {
+  animation: flip-leaf-backward 560ms var(--spring-page) forwards;
+}
+
+.book-leaf-front,
+.book-leaf-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.book-leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Mobile single-sheet 3D page turn */
+@keyframes mobile-page-turn-next {
+  0% {
+    opacity: 0.7;
+    transform: perspective(1200px) rotateY(14deg) translateX(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes mobile-page-turn-prev {
+  0% {
+    opacity: 0.7;
+    transform: perspective(1200px) rotateY(-14deg) translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+}
+
+.mobile-turn-next {
+  animation: mobile-page-turn-next 360ms var(--spring-page);
+}
+
+.mobile-turn-prev {
+  animation: mobile-page-turn-prev 360ms var(--spring-page);
+}
+
+/* Curled interactive page corner hint */
+.page-corner-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-corner-btn::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(315deg, #AED5F5 48%, #FFFFFF 50%, #F4F7FB 100%);
+  border-top: 1px solid rgba(53, 58, 76, 0.3);
+  border-left: 1px solid rgba(53, 58, 76, 0.3);
+  transition: width 220ms var(--spring-tactile), height 220ms var(--spring-tactile);
+}
+
+.page-corner-btn:hover::before {
+  width: 32px;
+  height: 32px;
+}
+
+/* Markdown notebook prose styling (editorial 16px, Charcoal Blue ink, Polaroid inline images) */
+.notebook-prose {
+  color: var(--charcoal-blue);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.notebook-prose h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--french-blue);
+  border-bottom: 2px dashed rgba(57, 73, 136, 0.28);
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.notebook-prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--french-blue);
+  border-bottom: 2px dashed rgba(57, 73, 136, 0.25);
+  padding-bottom: 0.35rem;
+  margin-top: 1.85rem;
+  margin-bottom: 0.85rem;
+  font-size: 1.18rem;
+}
+
+.notebook-prose p,
+.notebook-prose li {
+  color: var(--charcoal-blue);
+  font-size: 1rem;
+}
+
+.notebook-prose strong {
+  color: var(--charcoal-blue);
+  font-weight: 700;
+}
+
+.notebook-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+}
+
+.notebook-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+}
+
+.notebook-prose a {
+  color: var(--french-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.notebook-prose code {
+  background-color: rgba(174, 213, 245, 0.4);
+  color: var(--charcoal-blue);
+  padding: 0.14rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+  border: 1px solid rgba(57, 73, 136, 0.22);
+}
+
+.notebook-prose blockquote {
+  border-left: 3px solid var(--azure-blue);
+  background-color: rgba(174, 213, 245, 0.35);
+  padding: 0.8rem 1rem;
+  border-radius: 0 4px 4px 0;
+  font-style: normal;
+  color: var(--charcoal-blue);
+}
+
+/* Any Markdown image automatically gets a Polaroid frame */
+.notebook-prose img {
+  display: block;
+  margin: 1.75rem auto;
+  background-color: #ffffff;
+  padding: 0.75rem 0.75rem 2.4rem 0.75rem;
+  border: 1px solid rgba(53, 58, 76, 0.25);
+  border-radius: 2px;
+  box-shadow: 4px 6px 0 rgba(57, 73, 136, 0.16);
+  transform: rotate(-1deg);
+  max-width: min(100%, 480px);
+  height: auto;
+}
+
+/* Modern Editorial / Press Article Prose Styling on Crisp White Archival Paper */
+.editorial-prose {
+  color: var(--charcoal-blue);
+  font-family: var(--font-sans);
+  font-size: 1.03rem;
+  line-height: 1.85;
+}
+
+.editorial-prose h2,
+.editorial-prose h3 {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  color: var(--charcoal-blue);
+  border-top: 1px solid rgba(53, 58, 76, 0.16);
+  padding-top: 1.35rem;
+  margin-top: 2.35rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.editorial-prose > h2:first-child,
+.editorial-prose > h3:first-child {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Editorial Drop Cap on Opening Paragraph */
+.editorial-prose > p:first-of-type::first-letter {
+  font-family: var(--font-editorial);
+  float: left;
+  font-size: 3.7rem;
+  line-height: 0.84;
+  font-weight: 600;
+  color: var(--french-blue);
+  padding-top: 0.28rem;
+  padding-right: 0.65rem;
+  padding-bottom: 0.1rem;
+}
+
+.editorial-prose p,
+.editorial-prose li {
+  color: var(--charcoal-blue);
+  font-size: 1.02rem;
+  line-height: 1.82;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.editorial-prose::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.editorial-prose strong {
+  color: var(--ink-deep);
+  font-weight: 700;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+}
+
+.editorial-prose li::marker {
+  color: var(--azure-blue);
+}
+
+.editorial-prose a {
+  color: var(--french-blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(54, 122, 223, 0.55);
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.editorial-prose a:hover {
+  color: var(--azure-blue);
+}
+
+.editorial-prose code {
+  background-color: rgba(174, 213, 245, 0.32);
+  color: var(--charcoal-blue);
+  padding: 0.12rem 0.38rem;
+  border-radius: 3px;
+  font-size: 0.88em;
+  border: 1px solid rgba(57, 73, 136, 0.2);
+}
+
+.editorial-prose blockquote {
+  border-left: 3px solid var(--french-blue);
+  background-color: #f4f7fb;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--charcoal-blue);
+}
+
+.editorial-prose img {
+  display: block;
+  margin: 1.75rem auto;
+  background-color: #ffffff;
+  padding: 0.4rem;
+  border: 1px solid rgba(53, 58, 76, 0.18);
+  border-radius: 2px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Pull-quote / Highlight Box body prose (Catatan, Kendala & Solusi) */
+.editorial-highlight-prose p {
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--charcoal-blue);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.editorial-highlight-prose p:first-of-type {
+  font-style: italic;
+}
+
+.editorial-highlight-prose ul,
+.editorial-highlight-prose ol {
+  margin-top: 0.75rem;
+  padding-left: 1.35rem;
+  list-style-type: disc;
+}
+
+.editorial-highlight-prose li {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--charcoal-blue);
+}
+
+.editorial-highlight-prose strong {
+  color: var(--french-blue);
+  font-weight: 700;
+}
+
+/* Editorial Spotlight Looping Enter & Exit Choreography */
+@keyframes spotlight-exit-next {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.992);
+  }
+}
+
+@keyframes spotlight-enter-next {
+  0% {
+    opacity: 0;
+    transform: translateX(26px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes spotlight-exit-prev {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(22px) scale(0.992);
+  }
+}
+
+@keyframes spotlight-enter-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes spotlight-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.spotlight-exit-next {
+  animation: spotlight-exit-next 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-enter-next {
+  animation: spotlight-enter-next 460ms var(--spring-page) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-exit-prev {
+  animation: spotlight-exit-prev 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-enter-prev {
+  animation: spotlight-enter-prev 460ms var(--spring-page) forwards;
+  will-change: transform, opacity;
+}
+
+.spotlight-progress-bar {
+  transform-origin: left center;
+  animation: spotlight-progress-fill 5000ms linear forwards;
+}
+
+/* Respect user reduced motion preference (R-19, R-39) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lanyard-sway,
+  .tactile-card:hover,
+  .book-flip-leaf-forward,
+  .book-flip-leaf-backward,
+  .mobile-turn-next,
+  .mobile-turn-prev,
+  .spotlight-exit-next,
+  .spotlight-enter-next,
+  .spotlight-exit-prev,
+  .spotlight-enter-prev,
+  .spotlight-progress-bar {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
